@@ -1,0 +1,897 @@
+
+/* =========================================================
+   HEALTHHUB — RESPONSIVE STYLESHEET
+   Mobile, Tablet and Desktop Adaptation
+   ========================================================= */
+
+/* 1. LARGE TABLETS AND SMALL LAPTOPS
+   ========================================================= */
+
+@media (max-width: 1100px) {
+
+    :root {
+        --container: 960px;
+    }
+
+    .nav-menu {
+        gap: 18px;
+    }
+
+    .nav-menu a {
+        font-size: 12px;
+    }
+
+    .hero-grid {
+        gap: 35px;
+    }
+
+    .hero-title {
+        font-size: 54px;
+    }
+
+    .intro-grid {
+        gap: 45px;
+    }
+
+    .digital-grid {
+        gap: 40px;
+    }
+
+    .footer-grid {
+        gap: 35px;
+    }
+}
+
+/* 2. TABLETS
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    :root {
+        --container: 100%;
+    }
+
+    .container {
+        width: calc(100% - 40px);
+    }
+
+    .section {
+        padding: 80px 0;
+    }
+
+    .header-inner {
+        min-height: 74px;
+    }
+
+    .nav-menu {
+        gap: 13px;
+    }
+
+    .nav-menu a {
+        font-size: 11px;
+    }
+
+    .header-actions .btn {
+        padding: 11px 15px;
+        font-size: 11px;
+    }
+
+    .hero {
+        padding: 75px 0 85px;
+    }
+
+    .hero-grid {
+        grid-template-columns: 1fr 0.85fr;
+        gap: 25px;
+    }
+
+    .hero-title {
+        font-size: 46px;
+        letter-spacing: -2px;
+    }
+
+    .hero-description {
+        font-size: 15px;
+    }
+
+    .hero-visual {
+        min-height: 350px;
+    }
+
+    .hero-visual-card {
+        min-height: 340px;
+        padding: 20px;
+    }
+
+    .visual-orbit {
+        width: 230px;
+        height: 230px;
+    }
+
+    .visual-center {
+        width: 100px;
+        height: 100px;
+    }
+
+    .visual-node {
+        width: 62px;
+        height: 62px;
+        border-radius: 18px;
+        font-size: 23px;
+    }
+
+    .node-two {
+        right: 8px;
+    }
+
+    .node-four {
+        left: 8px;
+    }
+
+    .trust-grid {
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: 24px;
+    }
+
+    .intro-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 35px;
+    }
+
+    .intro-visual {
+        min-height: 340px;
+    }
+
+    .pillars-grid {
+        gap: 16px;
+    }
+
+    .pillar-card {
+        padding: 28px 22px;
+    }
+
+    .focus-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .values-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .digital-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px;
+    }
+
+    .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* 3. MOBILE NAVIGATION AND SMALL TABLETS
+   ========================================================= */
+
+@media (max-width: 760px) {
+
+    .container {
+        width: calc(100% - 36px);
+    }
+
+    .section {
+        padding: 68px 0;
+    }
+
+    .section-sm {
+        padding: 50px 0;
+    }
+
+    .section-heading {
+        margin-bottom: 35px;
+    }
+
+    .section-title {
+        font-size: 34px;
+        letter-spacing: -1.1px;
+    }
+
+    .section-description {
+        font-size: 14px;
+    }
+
+    /* Header */
+
+    .header-inner {
+        min-height: 70px;
+    }
+
+    .brand-symbol {
+        width: 39px;
+        height: 39px;
+        font-size: 21px;
+    }
+
+    .brand-name {
+        font-size: 22px;
+    }
+
+    .brand-caption {
+        font-size: 8px;
+    }
+
+    .mobile-menu-btn {
+        display: grid;
+        place-items: center;
+    }
+
+    .header-actions .btn {
+        display: none;
+    }
+
+    .nav-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 12px 20px 20px;
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        background: var(--white);
+        box-shadow: var(--shadow-md);
+    }
+
+    .nav-menu.open {
+        display: flex;
+    }
+
+    .nav-menu a {
+        display: block;
+        padding: 13px 5px;
+        border-bottom: 1px solid var(--border);
+        font-size: 13px;
+    }
+
+    .nav-menu a:last-child {
+        border-bottom: none;
+    }
+
+    .nav-menu a.active::after {
+        display: none;
+    }
+
+    /* Hero */
+
+    .hero {
+        padding: 60px 0 65px;
+    }
+
+    .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .hero-content {
+        max-width: 100%;
+    }
+
+    .hero-title {
+        font-size: clamp(40px, 9vw, 54px);
+        letter-spacing: -2px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+        max-width: 100%;
+    }
+
+    .hero-eyebrow {
+        font-size: 10px;
+        margin-bottom: 18px;
+    }
+
+    .hero-actions {
+        gap: 10px;
+    }
+
+    .hero-actions .btn {
+        min-height: 46px;
+        padding: 12px 17px;
+        font-size: 12px;
+    }
+
+    .hero-visual {
+        min-height: 360px;
+    }
+
+    .hero-visual-card {
+        max-width: 430px;
+        min-height: 350px;
+    }
+
+    /* Trust strip */
+
+    .trust-strip {
+        padding: 25px 0;
+    }
+
+    .trust-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 22px 15px;
+    }
+
+    .trust-item {
+        gap: 10px;
+    }
+
+    .trust-icon {
+        width: 34px;
+        height: 34px;
+        font-size: 16px;
+    }
+
+    .trust-item strong {
+        font-size: 11px;
+    }
+
+    .trust-item span {
+        font-size: 9px;
+    }
+
+    /* Introduction */
+
+    .intro-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .intro-visual {
+        min-height: 310px;
+    }
+
+    .intro-content h2 {
+        font-size: 34px;
+    }
+
+    .intro-content p {
+        font-size: 13px;
+    }
+
+    .intro-checklist {
+        gap: 12px;
+    }
+
+    .intro-checklist li {
+        font-size: 11px;
+    }
+
+    /* Strategic pillars */
+
+    .pillars-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .pillar-card {
+        padding: 28px;
+    }
+
+    .pillar-card h3 {
+        font-size: 19px;
+    }
+
+    /* Focus areas */
+
+    .focus-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .focus-card {
+        padding: 17px;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .focus-icon {
+        width: 42px;
+        height: 42px;
+        font-size: 19px;
+    }
+
+    .focus-card h3 {
+        font-size: 13px;
+    }
+
+    .focus-card p {
+        font-size: 10px;
+    }
+
+    /* Digital */
+
+    .digital-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .digital-content h2 {
+        font-size: 35px;
+    }
+
+    .digital-content p {
+        font-size: 13px;
+    }
+
+    .digital-visual {
+        min-height: auto;
+        padding: 20px;
+    }
+
+    .digital-panel {
+        padding: 20px;
+    }
+
+    /* Values */
+
+    .values-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 13px;
+    }
+
+    .value-card {
+        padding: 21px 17px;
+    }
+
+    .value-card h3 {
+        font-size: 13px;
+    }
+
+    .value-card p {
+        font-size: 10px;
+    }
+
+    /* CTA */
+
+    .cta-section {
+        padding: 55px 0;
+    }
+
+    .cta-box {
+        padding: 45px 28px;
+        border-radius: 22px;
+    }
+
+    .cta-content h2 {
+        font-size: 32px;
+    }
+
+    .cta-content p {
+        font-size: 12px;
+    }
+
+    /* Inner pages */
+
+    .page-hero {
+        padding: 60px 0;
+    }
+
+    .page-hero h1 {
+        font-size: 40px;
+    }
+
+    .page-hero p {
+        font-size: 14px;
+    }
+
+    /* Generic cards */
+
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Footer */
+
+    .site-footer {
+        padding-top: 55px;
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 35px 25px;
+    }
+
+    .footer-description {
+        max-width: 100%;
+    }
+
+    .footer-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/* 4. STANDARD MOBILE PHONES
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+    .container {
+        width: calc(100% - 32px);
+    }
+
+    .section {
+        padding: 58px 0;
+    }
+
+    .announcement-bar {
+        font-size: 10px;
+        padding: 8px 12px;
+    }
+
+    .header-inner {
+        min-height: 65px;
+    }
+
+    .brand {
+        gap: 8px;
+    }
+
+    .brand-symbol {
+        width: 36px;
+        height: 36px;
+        border-radius: 11px;
+    }
+
+    .brand-name {
+        font-size: 20px;
+    }
+
+    .hero {
+        padding: 48px 0 55px;
+    }
+
+    .hero-title {
+        font-size: 39px;
+        line-height: 1.13;
+    }
+
+    .hero-description {
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-actions .btn {
+        width: 100%;
+    }
+
+    .hero-note {
+        font-size: 10px;
+    }
+
+    .hero-visual {
+        min-height: 300px;
+    }
+
+    .hero-visual-card {
+        min-height: 295px;
+        padding: 15px;
+        border-radius: 23px;
+    }
+
+    .visual-orbit {
+        width: 190px;
+        height: 190px;
+    }
+
+    .visual-center {
+        width: 82px;
+        height: 82px;
+        border-radius: 25px;
+    }
+
+    .visual-center span {
+        font-size: 29px;
+    }
+
+    .visual-node {
+        width: 53px;
+        height: 53px;
+        border-radius: 15px;
+        font-size: 19px;
+    }
+
+    .node-one {
+        top: 14px;
+    }
+
+    .node-three {
+        bottom: 14px;
+    }
+
+    .node-two {
+        right: 4px;
+    }
+
+    .node-four {
+        left: 4px;
+    }
+
+    .visual-caption {
+        bottom: 8px;
+        font-size: 9px;
+    }
+
+    .trust-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px 10px;
+    }
+
+    .trust-item {
+        align-items: flex-start;
+    }
+
+    .trust-item span {
+        line-height: 1.5;
+    }
+
+    .section-title {
+        font-size: 30px;
+    }
+
+    .intro-visual {
+        min-height: 280px;
+        padding: 25px;
+    }
+
+    .intro-visual-content h3 {
+        font-size: 24px;
+    }
+
+    .intro-stat {
+        margin-top: 35px;
+    }
+
+    .intro-content h2 {
+        font-size: 30px;
+    }
+
+    .intro-checklist {
+        grid-template-columns: 1fr;
+    }
+
+    .focus-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .focus-card {
+        flex-direction: row;
+        align-items: flex-start;
+        padding: 17px;
+    }
+
+    .focus-card h3 {
+        font-size: 13px;
+    }
+
+    .focus-card p {
+        font-size: 10px;
+    }
+
+    .digital-content h2 {
+        font-size: 30px;
+    }
+
+    .digital-panel {
+        padding: 15px;
+    }
+
+    .digital-panel-grid {
+        gap: 9px;
+    }
+
+    .digital-panel-item {
+        padding: 13px;
+    }
+
+    .digital-panel-item strong {
+        font-size: 10px;
+    }
+
+    .values-grid {
+        gap: 10px;
+    }
+
+    .value-card {
+        padding: 17px 13px;
+    }
+
+    .value-card span {
+        font-size: 21px;
+    }
+
+    .value-card h3 {
+        font-size: 12px;
+    }
+
+    .value-card p {
+        font-size: 10px;
+    }
+
+    .cta-box {
+        padding: 38px 23px;
+    }
+
+    .cta-content h2 {
+        font-size: 29px;
+    }
+
+    .cta-actions {
+        flex-direction: column;
+    }
+
+    .cta-actions .btn {
+        width: 100%;
+    }
+
+    .page-hero {
+        padding: 48px 0;
+    }
+
+    .page-hero h1 {
+        font-size: 34px;
+    }
+
+    .page-hero p {
+        font-size: 13px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 32px 18px;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .footer-column h4 {
+        font-size: 11px;
+    }
+
+    .footer-links a {
+        font-size: 10px;
+    }
+
+    .footer-bottom-links {
+        gap: 12px;
+    }
+
+    .footer-bottom-links a {
+        font-size: 9px;
+    }
+}
+
+/* 5. VERY SMALL MOBILE SCREENS
+   ========================================================= */
+
+@media (max-width: 360px) {
+
+    .container {
+        width: calc(100% - 26px);
+    }
+
+    .hero-title {
+        font-size: 34px;
+    }
+
+    .hero-eyebrow {
+        font-size: 9px;
+        letter-spacing: 0.7px;
+    }
+
+    .hero-visual-card {
+        min-height: 270px;
+    }
+
+    .visual-orbit {
+        width: 170px;
+        height: 170px;
+    }
+
+    .visual-node {
+        width: 46px;
+        height: 46px;
+        font-size: 17px;
+    }
+
+    .visual-center {
+        width: 72px;
+        height: 72px;
+    }
+
+    .section-title {
+        font-size: 27px;
+    }
+
+    .values-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .trust-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-brand {
+        grid-column: auto;
+    }
+}
+
+/* 6. LANDSCAPE MOBILE SCREENS
+   ========================================================= */
+
+@media (max-height: 500px) and (orientation: landscape) {
+
+    .header-inner {
+        min-height: 60px;
+    }
+
+    .hero {
+        padding: 40px 0;
+    }
+
+    .hero-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .hero-visual {
+        min-height: 280px;
+    }
+
+    .hero-visual-card {
+        min-height: 260px;
+    }
+}
+
+/* 7. PRINT STYLES
+   ========================================================= */
+
+@media print {
+
+    .site-header,
+    .announcement-bar,
+    .site-footer,
+    .btn,
+    .mobile-menu-btn {
+        display: none !important;
+    }
+
+    body {
+        color: #000;
+        background: #fff;
+    }
+
+    .section,
+    .page-hero {
+        padding: 25px 0;
+    }
+
+    a {
+        text-decoration: underline;
+    }
+}
