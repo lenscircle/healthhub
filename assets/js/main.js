@@ -1,87 +1,174 @@
 
-// =========================================================
-// HEALTHHUB — MAIN JAVASCRIPT
-// Brand: HealthHub
-// Tagline: Connecting Healthcare. Advancing Lives.
-// =========================================================
+/* =========================================================
+   HEALTHHUB — MAIN JAVASCRIPT
+   File: assets/js/main.js
+   ========================================================= */
+
+"use strict";
+
+
+/* =========================================================
+   01. DOM READY
+   ========================================================= */
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    // -----------------------------------------------------
-    // 1. MOBILE NAVIGATION
-    // -----------------------------------------------------
+    initializeMobileNavigation();
+    initializeStickyHeader();
+    initializeActiveNavigation();
+    initializeFooterYear();
+    initializeScrollAnimations();
+    initializeSmoothScrolling();
+    initializeContactForms();
+    initializeNewsletterForms();
+    initializeBackToTop();
+    initializeExternalLinks();
 
-    const menuButton = document.querySelector(".mobile-menu-btn");
-    const navigation = document.querySelector(".nav-menu");
+});
 
-    if (menuButton && navigation) {
 
-        menuButton.setAttribute("aria-expanded", "false");
-        menuButton.setAttribute("aria-label", "Open navigation menu");
+/* =========================================================
+   02. MOBILE NAVIGATION
+   ========================================================= */
 
-        menuButton.addEventListener("click", function () {
+function initializeMobileNavigation() {
 
-            const isOpen = navigation.classList.toggle("open");
+    const menuButton = document.querySelector(
+        ".menu-toggle, .mobile-menu-btn, .mobile-nav-toggle"
+    );
 
-            menuButton.setAttribute("aria-expanded", String(isOpen));
-            menuButton.setAttribute(
-                "aria-label",
-                isOpen ? "Close navigation menu" : "Open navigation menu"
-            );
+    const navigation = document.querySelector(
+        ".primary-nav, .main-nav, .nav-menu"
+    );
 
-            menuButton.textContent = isOpen ? "✕" : "☰";
-        });
+    if (!menuButton || !navigation) {
+        return;
+    }
 
-        // Close navigation after selecting a link.
-        navigation.querySelectorAll("a").forEach(function (link) {
+    function openMenu() {
 
-            link.addEventListener("click", function () {
+        navigation.classList.add("is-open");
 
-                navigation.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "true");
+        menuButton.setAttribute("aria-label", "Close navigation");
 
-                menuButton.setAttribute("aria-expanded", "false");
-                menuButton.setAttribute("aria-label", "Open navigation menu");
-
-                menuButton.textContent = "☰";
-            });
-
-        });
-
-        // Close navigation when clicking outside.
-        document.addEventListener("click", function (event) {
-
-            const clickedInsideMenu = navigation.contains(event.target);
-            const clickedMenuButton = menuButton.contains(event.target);
-
-            if (!clickedInsideMenu && !clickedMenuButton) {
-
-                navigation.classList.remove("open");
-
-                menuButton.setAttribute("aria-expanded", "false");
-                menuButton.setAttribute("aria-label", "Open navigation menu");
-
-                menuButton.textContent = "☰";
-            }
-
-        });
+        document.body.classList.add("menu-open");
 
     }
 
+    function closeMenu() {
 
-    // -----------------------------------------------------
-    // 2. STICKY HEADER EFFECT
-    // -----------------------------------------------------
+        navigation.classList.remove("is-open");
+
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Open navigation");
+
+        document.body.classList.remove("menu-open");
+
+    }
+
+    function toggleMenu() {
+
+        const isOpen =
+            menuButton.getAttribute("aria-expanded") === "true";
+
+        if (isOpen) {
+            closeMenu();
+        } else {
+            openMenu();
+        }
+
+    }
+
+    menuButton.addEventListener("click", toggleMenu);
+
+
+    // Close menu after selecting a navigation link.
+
+    navigation.querySelectorAll("a").forEach(function (link) {
+
+        link.addEventListener("click", function () {
+
+            closeMenu();
+
+        });
+
+    });
+
+
+    // Close menu when clicking outside.
+
+    document.addEventListener("click", function (event) {
+
+        const isOpen =
+            menuButton.getAttribute("aria-expanded") === "true";
+
+        if (!isOpen) {
+            return;
+        }
+
+        const clickedInsideMenu =
+            navigation.contains(event.target);
+
+        const clickedButton =
+            menuButton.contains(event.target);
+
+        if (!clickedInsideMenu && !clickedButton) {
+            closeMenu();
+        }
+
+    });
+
+
+    // Close menu using Escape.
+
+    document.addEventListener("keydown", function (event) {
+
+        if (event.key === "Escape") {
+            closeMenu();
+            menuButton.focus();
+        }
+
+    });
+
+
+    // Close the mobile menu when switching to desktop.
+
+    window.addEventListener("resize", function () {
+
+        if (window.innerWidth > 850) {
+            closeMenu();
+        }
+
+    });
+
+}
+
+
+/* =========================================================
+   03. STICKY HEADER
+   ========================================================= */
+
+function initializeStickyHeader() {
 
     const header = document.querySelector(".site-header");
 
+    if (!header) {
+        return;
+    }
+
     function updateHeader() {
 
-        if (!header) return;
-
         if (window.scrollY > 30) {
+
             header.classList.add("scrolled");
+            header.classList.add("is-scrolled");
+
         } else {
+
             header.classList.remove("scrolled");
+            header.classList.remove("is-scrolled");
+
         }
 
     }
@@ -92,300 +179,413 @@ document.addEventListener("DOMContentLoaded", function () {
 
     updateHeader();
 
+}
 
-    // -----------------------------------------------------
-    // 3. ACTIVE NAVIGATION LINK
-    // -----------------------------------------------------
 
-    const currentPage = window.location.pathname.split("/").pop() || "index.html";
+/* =========================================================
+   04. ACTIVE NAVIGATION
+   ========================================================= */
 
-    const navigationLinks = document.querySelectorAll(".nav-menu a");
+function initializeActiveNavigation() {
+
+    const currentPage =
+        window.location.pathname.split("/").pop() || "index.html";
+
+    const navigationLinks = document.querySelectorAll(
+        ".primary-nav a, .main-nav a, .nav-menu a"
+    );
 
     navigationLinks.forEach(function (link) {
 
-        const linkPage = link.getAttribute("href");
+        const href = link.getAttribute("href");
 
-        if (!linkPage) return;
+        if (!href || href.startsWith("#")) {
+            return;
+        }
 
-        const cleanLinkPage = linkPage.split("#")[0];
+        const linkPage = href.split("#")[0];
 
-        if (cleanLinkPage === currentPage) {
+        if (linkPage === currentPage) {
 
             link.classList.add("active");
+
             link.setAttribute("aria-current", "page");
 
         } else {
 
             link.classList.remove("active");
+
             link.removeAttribute("aria-current");
 
         }
 
     });
 
+}
 
-    // -----------------------------------------------------
-    // 4. AUTOMATIC FOOTER YEAR
-    // -----------------------------------------------------
 
-    const yearElements = document.querySelectorAll(".current-year");
+/* =========================================================
+   05. AUTOMATIC FOOTER YEAR
+   ========================================================= */
+
+function initializeFooterYear() {
+
+    const currentYear = new Date().getFullYear();
+
+    const yearElements = document.querySelectorAll(
+        "[data-year], #current-year, .current-year"
+    );
 
     yearElements.forEach(function (element) {
 
-        element.textContent = new Date().getFullYear();
+        element.textContent = currentYear;
 
     });
 
+}
 
-    // -----------------------------------------------------
-    // 5. SCROLL ANIMATIONS
-    // -----------------------------------------------------
 
-    const animatedElements = document.querySelectorAll(
-        ".pillar-card, .focus-card, .value-card, .card, .trust-item"
+/* =========================================================
+   06. SCROLL ANIMATIONS
+   ========================================================= */
+
+function initializeScrollAnimations() {
+
+    const animationElements = document.querySelectorAll(
+        ".pillar-card, " +
+        ".division-tile, " +
+        ".card, " +
+        ".content-card, " +
+        ".feature-card, " +
+        ".focus-card, " +
+        ".division-card, " +
+        ".principle-list > div, " +
+        "[data-animate], " +
+        ".reveal, " +
+        ".animate-on-scroll"
     );
 
-    if ("IntersectionObserver" in window) {
-
-        const animationObserver = new IntersectionObserver(
-            function (entries, observer) {
-
-                entries.forEach(function (entry) {
-
-                    if (entry.isIntersecting) {
-
-                        entry.target.classList.add("animate-fade-up");
-
-                        observer.unobserve(entry.target);
-
-                    }
-
-                });
-
-            },
-            {
-                threshold: 0.12
-            }
-        );
-
-        animatedElements.forEach(function (element) {
-
-            animationObserver.observe(element);
-
-        });
-
+    if (!animationElements.length) {
+        return;
     }
 
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
 
-    // -----------------------------------------------------
-    // 6. SMOOTH SCROLL FOR INTERNAL ANCHORS
-    // -----------------------------------------------------
+    if (reducedMotion) {
+        return;
+    }
 
-    document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+    if (!("IntersectionObserver" in window)) {
+        return;
+    }
+
+    document.documentElement.classList.add("js-animations");
+
+    animationElements.forEach(function (element) {
+
+        element.setAttribute("data-animate", "");
+
+    });
+
+    const observer = new IntersectionObserver(
+
+        function (entries, observerInstance) {
+
+            entries.forEach(function (entry) {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("is-visible");
+
+                    observerInstance.unobserve(entry.target);
+
+                }
+
+            });
+
+        },
+
+        {
+            threshold: 0.12,
+            rootMargin: "0px 0px -35px 0px"
+        }
+
+    );
+
+    animationElements.forEach(function (element) {
+
+        observer.observe(element);
+
+    });
+
+}
+
+
+/* =========================================================
+   07. SMOOTH ANCHOR SCROLLING
+   ========================================================= */
+
+function initializeSmoothScrolling() {
+
+    const anchorLinks = document.querySelectorAll(
+        'a[href^="#"]'
+    );
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    anchorLinks.forEach(function (link) {
 
         link.addEventListener("click", function (event) {
 
-            const targetID = link.getAttribute("href");
+            const targetId = link.getAttribute("href");
 
-            if (!targetID || targetID === "#") return;
+            if (!targetId || targetId === "#") {
+                return;
+            }
 
-            const target = document.querySelector(targetID);
+            const targetElement = document.querySelector(targetId);
 
-            if (!target) return;
+            if (!targetElement) {
+                return;
+            }
 
             event.preventDefault();
 
-            target.scrollIntoView({
-                behavior: "smooth",
+            targetElement.scrollIntoView({
+
+                behavior: reducedMotion ? "auto" : "smooth",
+
                 block: "start"
+
             });
+
+            if (history.replaceState) {
+
+                history.replaceState(
+                    null,
+                    "",
+                    targetId
+                );
+
+            }
 
         });
 
     });
 
-
-    // -----------------------------------------------------
-    // 7. CONTACT FORM VALIDATION
-    // -----------------------------------------------------
-
-    const contactForm = document.querySelector("#contactForm");
-
-    if (contactForm) {
-
-        contactForm.addEventListener("submit", function (event) {
-
-            event.preventDefault();
-
-            const name = contactForm.querySelector('[name="name"]');
-            const email = contactForm.querySelector('[name="email"]');
-            const subject = contactForm.querySelector('[name="subject"]');
-            const message = contactForm.querySelector('[name="message"]');
-
-            const statusElement = contactForm.querySelector(".form-status");
-
-            function showStatus(text, type) {
-
-                if (!statusElement) return;
-
-                statusElement.textContent = text;
-                statusElement.className = "form-status " + type;
-
-            }
-
-            if (!name || !email || !message) {
-
-                showStatus(
-                    "The form is not configured correctly. Please contact the website administrator.",
-                    "error"
-                );
-
-                return;
-
-            }
-
-            const nameValue = name.value.trim();
-            const emailValue = email.value.trim();
-            const messageValue = message.value.trim();
-
-            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-            if (!nameValue || !emailValue || !messageValue) {
-
-                showStatus(
-                    "Please complete all required fields.",
-                    "error"
-                );
-
-                return;
-
-            }
-
-            if (!emailPattern.test(emailValue)) {
-
-                showStatus(
-                    "Please enter a valid email address.",
-                    "error"
-                );
-
-                return;
-
-            }
-
-            // GitHub Pages is static hosting. This form does not
-            // send or store submissions without a backend service.
-            // Connect Supabase or another form-processing service
-            // before accepting real enquiries.
-
-            showStatus(
-                "Your details have been validated, but this form is not connected to a submission service yet. Please use the published contact email.",
-                "info"
-            );
-
-        });
-
-    }
+}
 
 
-    // -----------------------------------------------------
-    // 8. NEWSLETTER FORM PLACEHOLDER
-    // -----------------------------------------------------
+/* =========================================================
+   08. CONTACT FORM VALIDATION
+   ========================================================= */
 
-    const newsletterForms = document.querySelectorAll(".newsletter-form");
+function initializeContactForms() {
 
-    newsletterForms.forEach(function (form) {
+    const forms = document.querySelectorAll(
+        "#contactForm, .contact-form, form[data-contact-form]"
+    );
+
+    forms.forEach(function (form) {
 
         form.addEventListener("submit", function (event) {
 
             event.preventDefault();
 
-            const emailInput = form.querySelector('input[type="email"]');
-            const status = form.querySelector(".newsletter-status");
+            if (!form.checkValidity()) {
 
-            if (!emailInput || !emailInput.value.trim()) return;
-
-            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-            if (!emailPattern.test(emailInput.value.trim())) {
-
-                if (status) {
-                    status.textContent = "Enter a valid email address.";
-                }
+                form.reportValidity();
 
                 return;
 
             }
 
-            if (status) {
-
-                status.textContent =
-                    "Newsletter subscriptions are not enabled yet.";
-
-            }
+            displayFormMessage(
+                form,
+                "Your details have been entered, but this website is currently a static demonstration. Your information has not been transmitted or stored. Please do not submit sensitive information.",
+                "info"
+            );
 
         });
 
     });
 
+}
 
-    // -----------------------------------------------------
-    // 9. BACK TO TOP BUTTON
-    // -----------------------------------------------------
 
-    const backToTop = document.querySelector(".back-to-top");
+/* =========================================================
+   09. NEWSLETTER PLACEHOLDER
+   ========================================================= */
 
-    if (backToTop) {
+function initializeNewsletterForms() {
 
-        window.addEventListener("scroll", function () {
+    const forms = document.querySelectorAll(
+        "#newsletterForm, .newsletter-form, form[data-newsletter-form]"
+    );
 
-            if (window.scrollY > 450) {
+    forms.forEach(function (form) {
 
-                backToTop.classList.add("visible");
+        form.addEventListener("submit", function (event) {
 
-            } else {
+            event.preventDefault();
 
-                backToTop.classList.remove("visible");
+            if (!form.checkValidity()) {
+
+                form.reportValidity();
+
+                return;
 
             }
 
-        }, {
-            passive: true
-        });
-
-        backToTop.addEventListener("click", function () {
-
-            window.scrollTo({
-                top: 0,
-                behavior: "smooth"
-            });
+            displayFormMessage(
+                form,
+                "Newsletter registration is not available yet. Your information has not been transmitted or stored.",
+                "info"
+            );
 
         });
+
+    });
+
+}
+
+
+/* =========================================================
+   10. FORM MESSAGE HELPER
+   ========================================================= */
+
+function displayFormMessage(form, message, type) {
+
+    let messageElement = form.querySelector(
+        ".form-message"
+    );
+
+    if (!messageElement) {
+
+        messageElement = document.createElement("div");
+
+        messageElement.className = "form-message";
+
+        messageElement.setAttribute("role", "status");
+
+        messageElement.setAttribute("aria-live", "polite");
+
+        form.appendChild(messageElement);
 
     }
 
+    messageElement.textContent = message;
 
-    // -----------------------------------------------------
-    // 10. EXTERNAL LINKS
-    // -----------------------------------------------------
+    messageElement.className =
+        "form-message " + (type || "info");
 
-    document.querySelectorAll('a[target="_blank"]').forEach(function (link) {
+}
 
-        link.setAttribute("rel", "noopener noreferrer");
+
+/* =========================================================
+   11. BACK TO TOP
+   ========================================================= */
+
+function initializeBackToTop() {
+
+    const backToTop = document.querySelector(
+        "#backToTop, .back-to-top"
+    );
+
+    if (!backToTop) {
+        return;
+    }
+
+    function updateVisibility() {
+
+        if (window.scrollY > 400) {
+
+            backToTop.classList.add("visible");
+
+            backToTop.setAttribute("aria-hidden", "false");
+
+        } else {
+
+            backToTop.classList.remove("visible");
+
+            backToTop.setAttribute("aria-hidden", "true");
+
+        }
+
+    }
+
+    window.addEventListener("scroll", updateVisibility, {
+        passive: true
+    });
+
+    backToTop.addEventListener("click", function (event) {
+
+        event.preventDefault();
+
+        const reducedMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+        window.scrollTo({
+
+            top: 0,
+
+            behavior: reducedMotion ? "auto" : "smooth"
+
+        });
 
     });
 
+    updateVisibility();
 
-    // -----------------------------------------------------
-    // 11. CONSOLE BRANDING
-    // -----------------------------------------------------
+}
 
-    console.info(
-        "%cHealthHub",
-        "font-size:24px;font-weight:bold;color:#0A9995;"
+
+/* =========================================================
+   12. EXTERNAL LINK SECURITY
+   ========================================================= */
+
+function initializeExternalLinks() {
+
+    const links = document.querySelectorAll(
+        'a[target="_blank"]'
     );
 
-    console.info(
-        "Connecting Healthcare. Advancing Lives."
-    );
+    links.forEach(function (link) {
+
+        const relValues = new Set(
+            (link.getAttribute("rel") || "")
+                .split(/\s+/)
+                .filter(Boolean)
+        );
+
+        relValues.add("noopener");
+        relValues.add("noreferrer");
+
+        link.setAttribute(
+            "rel",
+            Array.from(relValues).join(" ")
+        );
+
+    });
+
+}
+
+
+/* =========================================================
+   13. PAGE VISIBILITY
+   ========================================================= */
+
+document.addEventListener("visibilitychange", function () {
+
+    if (document.hidden) {
+        document.body.classList.add("page-hidden");
+    } else {
+        document.body.classList.remove("page-hidden");
+    }
 
 });
