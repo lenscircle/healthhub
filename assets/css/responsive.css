@@ -1,894 +1,1060 @@
 
 /* =========================================================
-   HEALTHHUB — RESPONSIVE STYLESHEET
-   Mobile, Tablet and Desktop Adaptation
+   HEALTHHUB — RESPONSIVE DESIGN SYSTEM
+   File: assets/css/responsive.css
    ========================================================= */
 
-/* 1. LARGE TABLETS AND SMALL LAPTOPS
+
+/* 01. LARGE DESKTOP
    ========================================================= */
 
-@media (max-width: 1100px) {
-
-    :root {
-        --container: 960px;
+@media (min-width: 1440px) {
+    .hero {
+        min-height: 740px;
+        padding-top: 110px;
     }
 
+    .hero-grid {
+        gap: 85px;
+    }
+
+    .hero-copy h1 {
+        font-size: 76px;
+    }
+
+    .section {
+        padding-top: 120px;
+        padding-bottom: 120px;
+    }
+}
+
+
+/* 02. LAPTOPS AND SMALL DESKTOPS
+   ========================================================= */
+
+@media (max-width: 1200px) {
+    .container,
+    .container-wide {
+        width: calc(100% - 60px);
+    }
+
+    .primary-nav,
+    .main-nav,
     .nav-menu {
         gap: 18px;
     }
 
-    .nav-menu a {
-        font-size: 12px;
+    .primary-nav > a,
+    .main-nav > a,
+    .main-nav ul a,
+    .nav-menu > a {
+        font-size: 11px;
     }
 
     .hero-grid {
         gap: 35px;
     }
 
-    .hero-title {
-        font-size: 54px;
+    .hero-copy h1 {
+        font-size: 59px;
     }
 
-    .intro-grid {
-        gap: 45px;
+    .label-top {
+        right: -5px;
+    }
+
+    .label-bottom {
+        left: -5px;
     }
 
     .digital-grid {
-        gap: 40px;
+        gap: 55px;
     }
 
+    .footer-main,
     .footer-grid {
-        gap: 35px;
+        gap: 30px;
     }
 }
 
-/* 2. TABLETS
+
+/* 03. TABLETS AND SMALL LAPTOPS
    ========================================================= */
 
-@media (max-width: 900px) {
-
-    :root {
-        --container: 100%;
-    }
-
-    .container {
-        width: calc(100% - 40px);
-    }
+@media (max-width: 1024px) {
 
     .section {
-        padding: 80px 0;
+        padding-top: 85px;
+        padding-bottom: 85px;
     }
 
+    .nav-wrap,
+    .header-container,
     .header-inner {
-        min-height: 74px;
+        min-height: 72px;
     }
 
+    .primary-nav,
+    .main-nav,
     .nav-menu {
-        gap: 13px;
+        gap: 14px;
     }
 
-    .nav-menu a {
-        font-size: 11px;
+    .primary-nav > a,
+    .main-nav > a,
+    .main-nav ul a,
+    .nav-menu > a {
+        font-size: 10px;
     }
 
-    .header-actions .btn {
-        padding: 11px 15px;
-        font-size: 11px;
+    .primary-nav .nav-cta,
+    .main-nav .nav-cta,
+    .nav-menu .nav-cta {
+        padding: 10px 12px;
     }
 
     .hero {
-        padding: 75px 0 85px;
+        min-height: 620px;
+        padding-top: 75px;
     }
 
     .hero-grid {
-        grid-template-columns: 1fr 0.85fr;
+        grid-template-columns: 1fr 0.9fr;
         gap: 25px;
     }
 
-    .hero-title {
-        font-size: 46px;
-        letter-spacing: -2px;
+    .hero-copy h1 {
+        font-size: 51px;
     }
 
-    .hero-description {
-        font-size: 15px;
+    .hero-lead {
+        font-size: 14px;
     }
 
     .hero-visual {
-        min-height: 350px;
+        min-height: 400px;
     }
 
-    .hero-visual-card {
-        min-height: 340px;
-        padding: 20px;
+    .network-card {
+        height: 350px;
     }
 
-    .visual-orbit {
-        width: 230px;
-        height: 230px;
+    .network-core {
+        width: 125px;
+        height: 125px;
     }
 
-    .visual-center {
-        width: 100px;
-        height: 100px;
+    .network-node {
+        min-width: 108px;
+        padding: 8px;
+        font-size: 9px;
     }
 
-    .visual-node {
-        width: 62px;
-        height: 62px;
-        border-radius: 18px;
-        font-size: 23px;
+    .node-a,
+    .node-b {
+        top: 65px;
     }
 
-    .node-two {
-        right: 8px;
-    }
-
-    .node-four {
-        left: 8px;
-    }
-
-    .trust-grid {
-        grid-template-columns: repeat(2, 1fr);
-        row-gap: 24px;
+    .node-c,
+    .node-d {
+        bottom: 60px;
     }
 
     .intro-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 35px;
-    }
-
-    .intro-visual {
-        min-height: 340px;
-    }
-
-    .pillars-grid {
-        gap: 16px;
+        gap: 55px;
     }
 
     .pillar-card {
-        padding: 28px 22px;
+        padding: 24px;
     }
 
-    .focus-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .values-grid {
+    .division-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 
     .digital-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 30px;
+        gap: 35px;
     }
 
+    .digital-art {
+        min-height: 390px;
+    }
+
+    .principle-list {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .principle-list > div {
+        border-bottom: 1px solid var(--border);
+    }
+
+    .principle-list > div:nth-child(3) {
+        border-right: 0;
+    }
+
+    .principle-list > div:nth-child(4),
+    .principle-list > div:nth-child(5) {
+        border-bottom: 0;
+    }
+
+    .footer-main,
     .footer-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 40px;
+        grid-template-columns: 1.3fr 1fr 1fr;
     }
 
-    .card-grid {
-        grid-template-columns: repeat(2, 1fr);
+    .footer-contact {
+        grid-column: 2 / 4;
     }
 }
 
-/* 3. MOBILE NAVIGATION AND SMALL TABLETS
+
+/* 04. MOBILE NAVIGATION
    ========================================================= */
 
-@media (max-width: 760px) {
+@media (max-width: 850px) {
 
-    .container {
-        width: calc(100% - 36px);
+    .announcement-inner {
+        min-height: 38px;
+        font-size: 10px;
     }
 
-    .section {
-        padding: 68px 0;
-    }
-
-    .section-sm {
-        padding: 50px 0;
-    }
-
-    .section-heading {
-        margin-bottom: 35px;
-    }
-
-    .section-title {
-        font-size: 34px;
-        letter-spacing: -1.1px;
-    }
-
-    .section-description {
-        font-size: 14px;
-    }
-
-    /* Header */
-
+    .nav-wrap,
+    .header-container,
     .header-inner {
         min-height: 70px;
     }
 
-    .brand-symbol {
-        width: 39px;
-        height: 39px;
-        font-size: 21px;
+    .menu-toggle,
+    .mobile-menu-btn,
+    .mobile-nav-toggle {
+        display: flex;
+        flex-shrink: 0;
     }
 
-    .brand-name {
-        font-size: 22px;
-    }
-
-    .brand-caption {
-        font-size: 8px;
-    }
-
-    .mobile-menu-btn {
-        display: grid;
-        place-items: center;
-    }
-
-    .header-actions .btn {
-        display: none;
-    }
-
+    .primary-nav,
+    .main-nav,
     .nav-menu {
         position: absolute;
+        z-index: 1002;
         top: 100%;
+        right: 0;
         left: 0;
-        width: 100%;
         display: none;
-        flex-direction: column;
         align-items: stretch;
+        flex-direction: column;
         gap: 0;
-        padding: 12px 20px 20px;
+        padding: 12px 24px 22px;
         border-top: 1px solid var(--border);
         border-bottom: 1px solid var(--border);
         background: var(--white);
-        box-shadow: var(--shadow-md);
+        box-shadow: 0 15px 25px rgba(9, 40, 59, 0.09);
     }
 
-    .nav-menu.open {
+    .primary-nav.is-open,
+    .main-nav.is-open,
+    .nav-menu.is-open {
         display: flex;
     }
 
-    .nav-menu a {
+    .primary-nav > a,
+    .main-nav > a,
+    .nav-menu > a {
         display: block;
         padding: 13px 5px;
-        border-bottom: 1px solid var(--border);
+        border-bottom: 1px solid #edf1f2;
+        color: var(--navy);
         font-size: 13px;
     }
 
-    .nav-menu a:last-child {
-        border-bottom: none;
+    .primary-nav > a:last-child,
+    .main-nav > a:last-child,
+    .nav-menu > a:last-child {
+        border-bottom: 0;
     }
 
-    .nav-menu a.active::after {
+    .primary-nav > a::after,
+    .main-nav > a::after,
+    .nav-menu > a::after {
         display: none;
     }
 
-    /* Hero */
+    .primary-nav .nav-cta,
+    .main-nav .nav-cta,
+    .nav-menu .nav-cta {
+        margin-top: 12px;
+        padding: 13px 17px;
+        border-radius: 7px;
+        text-align: center;
+    }
 
-    .hero {
-        padding: 60px 0 65px;
+    .main-nav ul {
+        width: 100%;
+        align-items: stretch;
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .main-nav ul li {
+        width: 100%;
+    }
+
+    .main-nav ul a {
+        display: block;
+        padding: 13px 5px;
+        border-bottom: 1px solid #edf1f2;
+        font-size: 13px;
+    }
+
+    body.menu-open {
+        overflow: hidden;
     }
 
     .hero-grid {
         grid-template-columns: 1fr;
-        gap: 35px;
+        gap: 50px;
     }
 
-    .hero-content {
-        max-width: 100%;
+    .hero-copy {
+        max-width: 680px;
     }
 
-    .hero-title {
-        font-size: clamp(40px, 9vw, 54px);
-        letter-spacing: -2px;
+    .hero-copy h1 {
+        font-size: clamp(45px, 8vw, 66px);
     }
 
-    .hero-description {
-        font-size: 14px;
-        max-width: 100%;
-    }
-
-    .hero-eyebrow {
-        font-size: 10px;
-        margin-bottom: 18px;
-    }
-
-    .hero-actions {
-        gap: 10px;
-    }
-
-    .hero-actions .btn {
-        min-height: 46px;
-        padding: 12px 17px;
-        font-size: 12px;
+    .hero-lead {
+        max-width: 620px;
     }
 
     .hero-visual {
-        min-height: 360px;
+        width: min(100%, 560px);
+        min-height: 430px;
+        margin: 0 auto;
     }
 
-    .hero-visual-card {
-        max-width: 430px;
-        min-height: 350px;
+    .network-card {
+        width: 100%;
+        height: 390px;
     }
 
-    /* Trust strip */
-
-    .trust-strip {
-        padding: 25px 0;
+    .label-top {
+        right: 0;
     }
 
-    .trust-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 22px 15px;
+    .label-bottom {
+        left: 0;
     }
 
-    .trust-item {
-        gap: 10px;
+    .hero-bottom {
+        margin-top: 50px;
     }
 
-    .trust-icon {
-        width: 34px;
-        height: 34px;
-        font-size: 16px;
+    .trust-inner {
+        min-height: auto;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 16px 27px;
+        padding-top: 22px;
+        padding-bottom: 22px;
     }
 
-    .trust-item strong {
-        font-size: 11px;
+    .trust-label {
+        width: 100%;
+        text-align: center;
     }
-
-    .trust-item span {
-        font-size: 9px;
-    }
-
-    /* Introduction */
 
     .intro-grid {
         grid-template-columns: 1fr;
-        gap: 35px;
+        gap: 25px;
     }
 
-    .intro-visual {
-        min-height: 310px;
+    .intro-text {
+        max-width: 650px;
     }
 
-    .intro-content h2 {
-        font-size: 34px;
+    .pillar-grid {
+        grid-template-columns: repeat(2, 1fr);
     }
 
-    .intro-content p {
-        font-size: 13px;
+    .pillar-card:last-child {
+        grid-column: 1 / -1;
     }
-
-    .intro-checklist {
-        gap: 12px;
-    }
-
-    .intro-checklist li {
-        font-size: 11px;
-    }
-
-    /* Strategic pillars */
-
-    .pillars-grid {
-        grid-template-columns: 1fr;
-        gap: 16px;
-    }
-
-    .pillar-card {
-        padding: 28px;
-    }
-
-    .pillar-card h3 {
-        font-size: 19px;
-    }
-
-    /* Focus areas */
-
-    .focus-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 12px;
-    }
-
-    .focus-card {
-        padding: 17px;
-        flex-direction: column;
-        gap: 12px;
-    }
-
-    .focus-icon {
-        width: 42px;
-        height: 42px;
-        font-size: 19px;
-    }
-
-    .focus-card h3 {
-        font-size: 13px;
-    }
-
-    .focus-card p {
-        font-size: 10px;
-    }
-
-    /* Digital */
 
     .digital-grid {
         grid-template-columns: 1fr;
-        gap: 35px;
+        gap: 50px;
     }
 
-    .digital-content h2 {
-        font-size: 35px;
+    .digital-art {
+        width: min(100%, 570px);
+        margin: 0 auto;
     }
 
-    .digital-content p {
-        font-size: 13px;
+    .digital-copy {
+        max-width: 650px;
     }
 
-    .digital-visual {
-        min-height: auto;
-        padding: 20px;
+    .closing-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 28px;
     }
 
-    .digital-panel {
-        padding: 20px;
-    }
-
-    /* Values */
-
-    .values-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 13px;
-    }
-
-    .value-card {
-        padding: 21px 17px;
-    }
-
-    .value-card h3 {
-        font-size: 13px;
-    }
-
-    .value-card p {
-        font-size: 10px;
-    }
-
-    /* CTA */
-
-    .cta-section {
-        padding: 55px 0;
-    }
-
-    .cta-box {
-        padding: 45px 28px;
-        border-radius: 22px;
-    }
-
-    .cta-content h2 {
-        font-size: 32px;
-    }
-
-    .cta-content p {
-        font-size: 12px;
-    }
-
-    /* Inner pages */
-
-    .page-hero {
-        padding: 60px 0;
-    }
-
-    .page-hero h1 {
-        font-size: 40px;
-    }
-
-    .page-hero p {
-        font-size: 14px;
-    }
-
-    /* Generic cards */
-
-    .card-grid {
-        grid-template-columns: 1fr;
-    }
-
-    /* Footer */
-
-    .site-footer {
-        padding-top: 55px;
-    }
-
+    .footer-main,
     .footer-grid {
         grid-template-columns: repeat(2, 1fr);
-        gap: 35px 25px;
+        gap: 40px 30px;
     }
 
-    .footer-description {
+    .footer-brand-col,
+    .footer-brand {
         max-width: 100%;
     }
 
-    .footer-bottom {
-        align-items: flex-start;
-        flex-direction: column;
+    .footer-contact {
+        grid-column: auto;
+    }
+
+    .card-grid,
+    .cards-grid,
+    .feature-grid,
+    .focus-grid,
+    .pillars-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
-/* 4. STANDARD MOBILE PHONES
+
+/* 05. TABLETS PORTRAIT AND LARGE PHONES
    ========================================================= */
 
-@media (max-width: 480px) {
+@media (max-width: 650px) {
 
-    .container {
-        width: calc(100% - 32px);
+    .container,
+    .container-wide,
+    .content-container {
+        width: calc(100% - 38px);
     }
 
     .section {
-        padding: 58px 0;
+        padding-top: 72px;
+        padding-bottom: 72px;
     }
 
-    .announcement-bar {
-        font-size: 10px;
-        padding: 8px 12px;
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 20px;
+        margin-bottom: 34px;
     }
 
-    .header-inner {
-        min-height: 65px;
+    .section-heading h2,
+    .section-intro h2,
+    .digital-copy h2 {
+        font-size: clamp(32px, 8vw, 43px);
     }
 
-    .brand {
-        gap: 8px;
+    .section-heading > p,
+    .heading-side > p {
+        max-width: 100%;
+        font-size: 13px;
     }
 
-    .brand-symbol {
-        width: 36px;
-        height: 36px;
-        border-radius: 11px;
+    .heading-side {
+        max-width: 100%;
     }
 
-    .brand-name {
-        font-size: 20px;
+    .announcement-inner {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .announcement-inner > span {
+        max-width: 55%;
+        line-height: 1.4;
+    }
+
+    .announcement a {
+        max-width: 45%;
+        font-size: 9px;
+        line-height: 1.4;
+    }
+
+    .brand-word,
+    .logo span {
+        font-size: 21px;
     }
 
     .hero {
-        padding: 48px 0 55px;
+        min-height: auto;
+        padding-top: 70px;
+        padding-bottom: 45px;
     }
 
-    .hero-title {
-        font-size: 39px;
-        line-height: 1.13;
+    .hero-copy h1 {
+        margin-top: 23px;
+        font-size: clamp(41px, 10vw, 57px);
     }
 
-    .hero-description {
+    .hero-lead {
         font-size: 13px;
-        line-height: 1.8;
+        line-height: 1.85;
     }
 
     .hero-actions {
-        flex-direction: column;
         align-items: stretch;
+        flex-direction: column;
     }
 
-    .hero-actions .btn {
+    .hero-actions .button {
         width: 100%;
     }
 
     .hero-note {
-        font-size: 10px;
-    }
-
-    .hero-visual {
-        min-height: 300px;
-    }
-
-    .hero-visual-card {
-        min-height: 295px;
-        padding: 15px;
-        border-radius: 23px;
-    }
-
-    .visual-orbit {
-        width: 190px;
-        height: 190px;
-    }
-
-    .visual-center {
-        width: 82px;
-        height: 82px;
-        border-radius: 25px;
-    }
-
-    .visual-center span {
-        font-size: 29px;
-    }
-
-    .visual-node {
-        width: 53px;
-        height: 53px;
-        border-radius: 15px;
-        font-size: 19px;
-    }
-
-    .node-one {
-        top: 14px;
-    }
-
-    .node-three {
-        bottom: 14px;
-    }
-
-    .node-two {
-        right: 4px;
-    }
-
-    .node-four {
-        left: 4px;
-    }
-
-    .visual-caption {
-        bottom: 8px;
+        margin-top: 24px;
         font-size: 9px;
     }
 
-    .trust-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 20px 10px;
+    .hero-visual {
+        min-height: 350px;
     }
 
-    .trust-item {
-        align-items: flex-start;
+    .network-card {
+        height: 330px;
+        border-radius: 16px;
     }
 
-    .trust-item span {
-        line-height: 1.5;
+    .network-top {
+        height: 39px;
+        font-size: 8px;
     }
 
-    .section-title {
-        font-size: 30px;
+    .network-core {
+        width: 105px;
+        height: 105px;
     }
 
-    .intro-visual {
-        min-height: 280px;
-        padding: 25px;
+    .core-ring {
+        width: 34px;
+        height: 34px;
     }
 
-    .intro-visual-content h3 {
+    .core-cross {
         font-size: 24px;
     }
 
-    .intro-stat {
-        margin-top: 35px;
-    }
-
-    .intro-content h2 {
-        font-size: 30px;
-    }
-
-    .intro-checklist {
-        grid-template-columns: 1fr;
-    }
-
-    .focus-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .focus-card {
-        flex-direction: row;
-        align-items: flex-start;
-        padding: 17px;
-    }
-
-    .focus-card h3 {
+    .network-core strong {
         font-size: 13px;
     }
 
-    .focus-card p {
+    .network-core small {
+        font-size: 8px;
+    }
+
+    .network-node {
+        min-width: 95px;
+        gap: 6px;
+        padding: 7px;
+        font-size: 8px;
+    }
+
+    .node-icon {
+        font-size: 15px;
+    }
+
+    .node-a,
+    .node-b {
+        top: 60px;
+    }
+
+    .node-c,
+    .node-d {
+        bottom: 55px;
+    }
+
+    .node-a,
+    .node-c {
+        left: 9px;
+    }
+
+    .node-b,
+    .node-d {
+        right: 9px;
+    }
+
+    .network-bottom {
+        height: 32px;
+        gap: 8px;
+        font-size: 7px;
+    }
+
+    .floating-label {
+        padding: 8px 10px;
+        gap: 7px;
+    }
+
+    .label-top {
+        top: -10px;
+        right: -4px;
+    }
+
+    .label-bottom {
+        bottom: -10px;
+        left: -4px;
+    }
+
+    .floating-label b {
+        font-size: 8px;
+    }
+
+    .floating-label small {
+        font-size: 7px;
+    }
+
+    .label-icon {
+        width: 25px;
+        height: 25px;
+        font-size: 13px;
+    }
+
+    .hero-bottom {
+        margin-top: 45px;
+        font-size: 7px;
+        letter-spacing: 0.06em;
+    }
+
+    .scroll-cue {
+        font-size: 7px;
+    }
+
+    .trust-inner {
+        gap: 13px 18px;
+    }
+
+    .trust-inner > div {
         font-size: 10px;
     }
 
-    .digital-content h2 {
-        font-size: 30px;
+    .trust-label {
+        font-size: 8px;
     }
 
-    .digital-panel {
-        padding: 15px;
+    .section-intro {
+        padding-top: 75px;
+        padding-bottom: 75px;
     }
 
-    .digital-panel-grid {
-        gap: 9px;
+    .intro-text p {
+        font-size: 13px;
     }
 
-    .digital-panel-item {
-        padding: 13px;
+    .pillar-grid {
+        grid-template-columns: 1fr;
+        gap: 13px;
     }
 
-    .digital-panel-item strong {
-        font-size: 10px;
+    .pillar-card {
+        min-height: auto;
+        padding: 25px;
     }
 
-    .values-grid {
+    .pillar-card:last-child {
+        grid-column: auto;
+    }
+
+    .pillar-card p {
+        min-height: auto;
+    }
+
+    .pillar-symbol {
+        margin-top: 20px;
+    }
+
+    .division-grid {
+        grid-template-columns: 1fr;
         gap: 10px;
     }
 
-    .value-card {
-        padding: 17px 13px;
+    .division-tile {
+        min-height: 90px;
+        padding: 14px;
     }
 
-    .value-card span {
-        font-size: 21px;
-    }
-
-    .value-card h3 {
-        font-size: 12px;
-    }
-
-    .value-card p {
+    .division-footnote {
         font-size: 10px;
     }
 
-    .cta-box {
-        padding: 38px 23px;
+    .digital-art {
+        min-height: 350px;
     }
 
+    .device-back {
+        left: 8%;
+        width: 210px;
+        height: 250px;
+    }
+
+    .device-front {
+        left: 29%;
+        width: 245px;
+        min-height: 270px;
+    }
+
+    .device-greeting {
+        font-size: 15px;
+    }
+
+    .device-sub {
+        font-size: 8px;
+    }
+
+    .principle-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .principle-list > div {
+        min-height: 160px;
+        padding: 20px 15px;
+        border-right: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+    }
+
+    .principle-list > div:first-child {
+        padding-left: 15px;
+    }
+
+    .principle-list > div:nth-child(2n) {
+        border-right: 0;
+    }
+
+    .principle-list > div:nth-child(3) {
+        border-right: 1px solid var(--border);
+    }
+
+    .principle-list > div:nth-child(4),
+    .principle-list > div:nth-child(5) {
+        border-bottom: 0;
+    }
+
+    .closing-inner {
+        min-height: auto;
+        padding-top: 60px;
+        padding-bottom: 60px;
+    }
+
+    .closing-inner h2,
     .cta-content h2 {
-        font-size: 29px;
+        font-size: clamp(34px, 9vw, 45px);
     }
 
-    .cta-actions {
-        flex-direction: column;
+    .closing-inner p,
+    .cta-content p {
+        font-size: 12px;
     }
 
-    .cta-actions .btn {
-        width: 100%;
+    .inner-page-hero {
+        padding-top: 70px;
+        padding-bottom: 65px;
     }
 
-    .page-hero {
-        padding: 48px 0;
+    .inner-page-hero h1 {
+        font-size: clamp(36px, 9vw, 48px);
     }
 
-    .page-hero h1 {
-        font-size: 34px;
-    }
-
-    .page-hero p {
+    .inner-page-hero p {
         font-size: 13px;
     }
 
+    .content-block {
+        margin-bottom: 32px;
+    }
+
+    .content-block h2 {
+        font-size: 22px;
+    }
+
+    .content-block p,
+    .content-block li {
+        font-size: 12px;
+    }
+
+    .card-grid,
+    .cards-grid,
+    .feature-grid,
+    .focus-grid,
+    .pillars-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-main,
     .footer-grid {
         grid-template-columns: 1fr 1fr;
-        gap: 32px 18px;
+        gap: 35px 20px;
+        padding-top: 50px;
+        padding-bottom: 40px;
+    }
+
+    .footer-brand-col {
+        grid-column: 1 / -1;
     }
 
     .footer-brand {
         grid-column: 1 / -1;
     }
 
-    .footer-column h4 {
-        font-size: 11px;
+    .footer-col,
+    .footer-column {
+        gap: 10px;
     }
 
-    .footer-links a {
-        font-size: 10px;
+    .footer-bottom {
+        min-height: auto;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+        padding-top: 20px;
+        padding-bottom: 20px;
     }
 
-    .footer-bottom-links {
-        gap: 12px;
+    .footer-disclaimer {
+        font-size: 8px;
     }
 
-    .footer-bottom-links a {
-        font-size: 9px;
+    .notice-box,
+    .info-box,
+    .disclaimer-box {
+        padding: 17px;
     }
 }
 
-/* 5. VERY SMALL MOBILE SCREENS
+
+/* 06. SMALL MOBILE DEVICES
    ========================================================= */
 
-@media (max-width: 360px) {
+@media (max-width: 420px) {
 
-    .container {
-        width: calc(100% - 26px);
+    .container,
+    .container-wide,
+    .content-container {
+        width: calc(100% - 30px);
     }
 
-    .hero-title {
-        font-size: 34px;
+    .announcement-inner {
+        gap: 8px;
     }
 
-    .hero-eyebrow {
+    .announcement-inner > span {
+        max-width: 52%;
+        font-size: 8px;
+    }
+
+    .announcement a {
+        max-width: 48%;
+        font-size: 8px;
+    }
+
+    .brand-word,
+    .logo span {
+        font-size: 19px;
+    }
+
+    .hero-copy h1 {
+        font-size: 39px;
+    }
+
+    .hero-visual {
+        min-height: 305px;
+    }
+
+    .network-card {
+        height: 295px;
+    }
+
+    .network-node {
+        min-width: 87px;
+        font-size: 7px;
+    }
+
+    .network-core {
+        width: 95px;
+        height: 95px;
+    }
+
+    .network-bottom {
+        gap: 6px;
+        font-size: 6px;
+    }
+
+    .floating-label {
+        max-width: 155px;
+    }
+
+    .hero-bottom {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .trust-inner > div {
         font-size: 9px;
-        letter-spacing: 0.7px;
     }
 
-    .hero-visual-card {
-        min-height: 270px;
+    .device-back {
+        left: 1%;
+        width: 185px;
     }
 
-    .visual-orbit {
-        width: 170px;
-        height: 170px;
+    .device-front {
+        left: 23%;
+        width: 235px;
     }
 
-    .visual-node {
-        width: 46px;
-        height: 46px;
-        font-size: 17px;
+    .digital-art {
+        min-height: 320px;
     }
 
-    .visual-center {
-        width: 72px;
-        height: 72px;
+    .principle-list > div {
+        padding: 17px 11px;
     }
 
-    .section-title {
-        font-size: 27px;
+    .principle-list > div:first-child {
+        padding-left: 11px;
     }
 
-    .values-grid {
-        grid-template-columns: 1fr;
+    .principle-list b {
+        font-size: 10px;
     }
 
-    .trust-grid {
-        grid-template-columns: 1fr;
+    .principle-list p {
+        font-size: 9px;
     }
 
+    .footer-main,
+    .footer-grid {
+        gap: 30px 15px;
+    }
+}
+
+
+/* 07. EXTRA SMALL DEVICES
+   ========================================================= */
+
+@media (max-width: 350px) {
+
+    .container,
+    .container-wide,
+    .content-container {
+        width: calc(100% - 24px);
+    }
+
+    .hero-copy h1 {
+        font-size: 35px;
+    }
+
+    .hero-lead {
+        font-size: 12px;
+    }
+
+    .network-node {
+        min-width: 78px;
+        padding: 6px;
+        font-size: 7px;
+    }
+
+    .node-icon {
+        font-size: 12px;
+    }
+
+    .network-core {
+        width: 86px;
+        height: 86px;
+    }
+
+    .device-front {
+        left: 19%;
+        width: 225px;
+    }
+
+    .footer-main,
     .footer-grid {
         grid-template-columns: 1fr;
     }
 
-    .footer-brand {
+    .footer-brand-col,
+    .footer-brand,
+    .footer-contact {
         grid-column: auto;
     }
 }
 
-/* 6. LANDSCAPE MOBILE SCREENS
+
+/* 08. LANDSCAPE MOBILE
    ========================================================= */
 
 @media (max-height: 500px) and (orientation: landscape) {
-
-    .header-inner {
-        min-height: 60px;
+    .primary-nav.is-open,
+    .main-nav.is-open,
+    .nav-menu.is-open {
+        max-height: calc(100vh - 70px);
+        overflow-y: auto;
     }
 
     .hero {
-        padding: 40px 0;
+        padding-top: 45px;
+        padding-bottom: 40px;
     }
 
     .hero-grid {
         grid-template-columns: 1fr 1fr;
     }
 
-    .hero-visual {
-        min-height: 280px;
+    .hero-copy h1 {
+        font-size: 40px;
     }
 
-    .hero-visual-card {
-        min-height: 260px;
+    .hero-visual {
+        min-height: 300px;
     }
 }
 
-/* 7. PRINT STYLES
+
+/* 09. PRINT
    ========================================================= */
 
 @media print {
 
+    .announcement,
     .site-header,
-    .announcement-bar,
+    .menu-toggle,
+    .hero-actions,
+    .closing-cta,
+    .cta-section,
     .site-footer,
-    .btn,
-    .mobile-menu-btn {
+    .scroll-cue {
         display: none !important;
     }
 
     body {
-        color: #000;
-        background: #fff;
+        background: #ffffff;
+        color: #000000;
+        font-size: 11pt;
     }
 
-    .section,
-    .page-hero {
-        padding: 25px 0;
+    .hero {
+        min-height: auto;
+        padding: 30px 0;
+        background: #ffffff;
+        color: #000000;
+    }
+
+    .hero-copy h1,
+    .hero-copy h1 em,
+    .inner-page-hero h1 {
+        color: #000000;
+    }
+
+    .section {
+        padding: 30px 0;
+        break-inside: avoid;
     }
 
     a {
